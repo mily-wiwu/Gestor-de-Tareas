@@ -58,7 +58,12 @@ public class TareaService {
             return null;
         }
 
+        if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
+            return null;
+        }
+
         LocalDate hoy = LocalDate.now();
+
         long diasRestantes = ChronoUnit.DAYS.between(hoy, tarea.getFechaLimite());
 
         if (diasRestantes < 0) {

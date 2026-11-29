@@ -25,3 +25,102 @@
     font-size: 23px;
     font-weight: bold;
 }
+
+.seccion-semanal {
+    margin-top: 35px;
+}
+
+.encabezado-semanal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.encabezado-semanal a {
+    color: #702a35;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tabla-semanal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(150px, 1fr));
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.columna-dia {
+    min-width: 150px;
+    background-color: #ffeded;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.encabezado-dia {
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.encabezado-dia h3 {
+    color: #702a35;
+    text-transform: capitalize;
+    margin: 0 0 5px;
+}
+
+.encabezado-dia span {
+    color: #777;
+    font-size: 13px;
+}
+
+.lista-tareas-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tarjeta-tarea-dia {
+    background-color: #f6c8cf;
+    border-radius: 7px;
+    padding: 10px;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-tarea-dia h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.tipo-fecha {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 7px;
+    border-radius: 5px;
+}
+
+.tipo-fecha.limite {
+    background-color: #f5d9dc;
+    color: #702a35;
+}
+
+.tipo-fecha.programada {
+    background-color: #702a35;
+    color: #f5d9dc;
+}
+
+.sin-tareas {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.encabezado-semanal a {
+    color: #702a35;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+}

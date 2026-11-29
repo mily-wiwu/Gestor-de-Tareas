@@ -1,10 +1,68 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario</title>
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/calendario.css}">
 </head>
+
 <body>
 
+<div class="layout">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="contenido-principal">
+        <h1>Calendario de tareas</h1>
+
+        <section class="calendarios">
+            <article class="calendario-mes" th:each="mes : ${mesesCalendario}">
+                <h2 th:text="${#temporals.format(mes.atDay(1), 'MMMM yyyy')}">
+                    Noviembre 2026
+                </h2>
+
+                <div class="leyenda-calendario">
+                    <div class="elemento-leyenda">
+                        <span class="punto limite"></span>
+                        <span>Fecha límite</span>
+                    </div>
+
+                    <div class="elemento-leyenda">
+                        <span class="punto programada"></span>
+                        <span>Día específico</span>
+                    </div>
+                </div>
+
+                <div class="dias-semana">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+                </div>
+
+                <div class="dias-mes">
+                    <div class="dia-calendario" th:each="dia : ${#numbers.sequence(1, mes.lengthOfMonth())}" th:style="${dia == 1 ? 'grid-column-start: ' + mes.atDay(1).dayOfWeek.value : ''}">
+                        <span th:text="${dia}">1</span>
+                        <div class="indicadores">
+                            <span class="punto limite" th:if="${tieneFechaLimite.get(mes.atDay(dia))}">
+                            </span>
+
+                            <span class="punto programada" th:if="${tieneDiaEspecifico.get(mes.atDay(dia))}">
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/sidebar.js}"></script>
 </body>
 </html>

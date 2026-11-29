@@ -67,6 +67,51 @@
             </div>
         </section>
 
+        <section class="seccion-semanal">
+            <div class="encabezado-semanal">
+                <h2>Planificación semanal</h2>
+                <a th:href="@{/gestor-de-tareas/calendario}">
+                    Ver más
+                </a>
+            </div>
+
+            <div class="tabla-semanal">
+                <article class="columna-dia" th:each="dia : ${diasSemana}">
+                    <div class="encabezado-dia">
+                        <h3 th:text="${#temporals.format(dia, 'EEEE')}">
+                            Miércoles
+                        </h3>
+
+                        <span th:text="${#temporals.format(dia, 'dd/MM')}">
+                            25/11
+                        </span>
+
+                    </div>
+
+                    <div class="lista-tareas-dia">
+                        <div class="tarjeta-tarea-dia"
+                             th:each="tarea : ${tareasPorDia.get(dia)}">
+                            <h4 th:text="${tarea.titulo}">
+                                Título de tarea
+                            </h4>
+
+                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'}" class="tipo-fecha limite">
+                                 Fecha límite
+                            </span>
+
+                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'DIA_ESPECIFICO'}" class="tipo-fecha programada">
+                                Día específico
+                            </span>
+
+                        </div>
+                        <p th:if="${#lists.isEmpty(tareasPorDia.get(dia))}"
+                           class="sin-tareas">
+                            Sin tareas
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
 </div>
