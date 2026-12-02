@@ -1,3 +1,4 @@
+
 .descripcion {
     max-width: 220px;
     padding: 12px;
@@ -20,7 +21,7 @@
 .boton-descripcion {
     background: none;
     border: none;
-    color: #c55160;
+    color: var(--color-acento);
     cursor: pointer;
     padding: 4px 0;
     font-size: 13px;

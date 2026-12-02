@@ -34,3 +34,5 @@ function cambiarCampoFecha() {
 }
 
 tipoAsignacion.addEventListener("change", cambiarCampoFecha);
+
+cambiarCampoFecha();

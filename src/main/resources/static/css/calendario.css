@@ -1,88 +1,88 @@
 .calendarios {
-    color: #702a35;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    margin-top: 25px;
-}
+        color: var(--color-enlace-dashboard);
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        margin-top: 25px;
+    }
 
-.calendario-mes {
-    background-color: #ffeded;
-    padding: 20px;
-    border-radius: 10px;
-}
+    .calendario-mes {
+        background-color: var(--color-fondo-calendario);
+        padding: 20px;
+        border-radius: 10px;
+    }
 
-.calendario-mes h2 {
-    text-align: center;
-    text-transform: capitalize;
-    margin-bottom: 20px;
-}
+    .calendario-mes h2 {
+        text-align: center;
+        text-transform: capitalize;
+        margin-bottom: 20px;
+    }
 
-.dias-semana,
-.dias-mes {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-}
+    .dias-semana,
+    .dias-mes {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+    }
 
-.dias-semana span {
-    text-align: center;
-    font-weight: bold;
-    padding: 8px 0;
-}
+    .dias-semana span {
+        text-align: center;
+        font-weight: bold;
+        padding: 8px 0;
+    }
 
-.dia-calendario {
-    min-height: 75px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    padding: 8px;
-}
+    .dia-calendario {
+        min-height: 75px;
+        border: 1px solid var(--color-borde-calendario);
+        border-radius: 7px;
+        padding: 8px;
+    }
 
-.dia-calendario span {
-    font-weight: bold;
-}
+    .dia-calendario span {
+        font-weight: bold;
+    }
 
-.indicadores {
-    display: flex;
-    gap: 5px;
-    margin-top: 12px;
-}
+    .indicadores {
+        display: flex;
+        gap: 5px;
+        margin-top: 12px;
+    }
 
-.punto {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-}
+    .punto {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+    }
 
-.punto.limite {
-    background-color: #c55160;
-}
+    .punto.limite {
+        background-color: var(--color-acento);
+    }
 
-.punto.programada {
-    background-color: #d3acac;
-}
+    .punto.programada {
+        background-color: var(--color-indicador-programado);
+    }
 
-.leyenda-calendario {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
+    .leyenda-calendario {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
 
-.elemento-leyenda {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-}
+    .elemento-leyenda {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+    }
 
-.elemento-leyenda .punto {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    min-width: 10px;
-    border-radius: 50%;
-    margin: 0;
-}
+    .elemento-leyenda .punto {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        border-radius: 50%;
+        margin: 0;
+    }

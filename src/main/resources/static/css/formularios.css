@@ -1,10 +1,12 @@
 label {
     font-size: 20px;
+    color: var(--color-texto);
 }
 
 input {
-    background-color: white;
-    border: 1px solid #c55160;
+    background-color: var(--color-fondo-campo);
+    color: var(--color-texto-campo);
+    border: 1px solid var(--color-borde-campo);
     border-radius: 8px;
     padding: 10px;
     font-size: 15px;
@@ -12,8 +14,9 @@ input {
 }
 
 select {
-    background-color: white;
-    border: 1px solid #c55160;
+    background-color: var(--color-fondo-campo);
+    color: var(--color-texto-campo);
+    border: 1px solid var(--color-borde-campo);
     border-radius: 8px;
     padding: 10px;
     font-size: 15px;
@@ -21,8 +24,9 @@ select {
 }
 
 textarea {
-    background-color: white;
-    border: 1px solid #c55160;
+    background-color: var(--color-fondo-campo);
+    color: var(--color-texto-campo);
+    border: 1px solid var(--color-borde-campo);
     border-radius: 8px;
     padding: 10px;
     font-size: 15px;

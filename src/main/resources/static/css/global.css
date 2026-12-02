@@ -1,5 +1,55 @@
+:root {
+    --color-fondo: #f6c8cf;
+    --color-superficie: #ffffff;
+    --color-texto: #000000;
+    --color-texto-boton: #ffffff;
+    --color-texto-tabla: #ecd4d4;
+    --color-acento: #c55160;
+    --color-acento-hover: #a83e4d;
+    --color-fondo-celda: whitesmoke;
+    --color-borde: #cccccc;
+    --color-tarjeta: #c55160;
+    --color-texto-tarjeta: #f6c8cf;
+    --color-enlace-dashboard: #702a35;
+    --color-fondo-semanal: #ffeded;
+    --color-fondo-tarea: #f6c8cf;
+    --color-borde-dashboard: #dddddd;
+    --color-texto-secundario: #777777;
+    --color-etiqueta-limite: #f5d9dc;
+    --color-texto-etiqueta-limite: #702a35;
+    --color-etiqueta-programada: #702a35;
+    --color-texto-etiqueta-programada: #f5d9dc;
+    --color-texto-sin-tareas: #999999;
+    --color-sidebar: #702a35;
+    --color-sidebar-hover: #5b1f28;
+    --color-sidebar-borde: #5b252d;
+    --color-sidebar-texto: #ffffff;
+    --color-sidebar-texto-secundario: #d5c4cc;
+    --color-sidebar-acento: #f6c8cf;
+    --color-fondo-campo: #ffffff;
+    --color-borde-campo: #c55160;
+    --color-texto-campo: #000000;
+    --color-fondo-calendario: #ffeded;
+    --color-borde-calendario: #dddddd;
+    --color-indicador-programado: #d3acac;
+    --color-fondo-modal: #ffffff;
+    --color-texto-modal: #702a35;
+    --color-icono-modal: #f6c8cf;
+    --color-fondo-cancelar: #ffd9d9;
+    --color-texto-cancelar: #702a35;
+    --color-fondo-confirmar: #702a35;
+    --color-texto-confirmar: #ffd9d9;
+    --color-confirmar-hover: #5b1f28;
+    --color-overlay: rgba(0, 0, 0, 0.55);
+}
+
 body {
-    background-color: #f6c8cf;
+    background-color: var(--color-fondo);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--color-texto);
 }
 
 * {
@@ -7,17 +57,18 @@ body {
 }
 
 h1 {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
     padding: 5px 15px;
     margin: 0;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .boton {
     display: inline-block;
-    background-color: #c55160;
-    color: white;
+    background-color: var(--color-acento);
+    color: var(--color-texto-boton);
     text-decoration: none;
     padding: 10px 18px;
     border-radius: 8px;
@@ -27,9 +78,8 @@ h1 {
 }
 
 .boton:hover {
-    background-color: #a83e4d;
+    background-color: var(--color-acento-hover);
 }
-
 
 .boton-pequeno {
     padding: 5px 10px;
@@ -47,14 +97,164 @@ th, td {
 }
 
 th {
-    background-color: #c55160;
-    color: #ecd4d4;
+    background-color: var(--color-acento);
+    color: var(--color-texto-tabla);
 }
 
 td {
-    background-color: whitesmoke;
+    background-color: var(--color-fondo-celda);
 }
 
 tr {
-    border-bottom: 1px solid #cccccc;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+[data-tema="lavanda"] {
+    --color-fondo: #e8e0f5;
+    --color-superficie: #faf8ff;
+    --color-texto: #30263d;
+    --color-texto-boton: #ffffff;
+    --color-texto-tabla: #f4edff;
+    --color-acento: #8060b5;
+    --color-acento-hover: #69489d;
+    --color-fondo-celda: #f8f5fc;
+    --color-borde: #d8cde7;
+
+    --color-sidebar: #49345f;
+    --color-sidebar-hover: #38264b;
+    --color-sidebar-borde: #5a426f;
+    --color-sidebar-texto: #ffffff;
+    --color-sidebar-texto-secundario: #d8cbe7;
+    --color-sidebar-acento: #e6d9f7;
+
+    --color-fondo-campo: #ffffff;
+    --color-borde-campo: #8060b5;
+    --color-texto-campo: #30263d;
+
+    --color-tarjeta: #8060b5;
+    --color-texto-tarjeta: #f5edff;
+    --color-enlace-dashboard: #49345f;
+    --color-fondo-semanal: #f4effa;
+    --color-fondo-tarea: #e8e0f5;
+    --color-borde-dashboard: #d8cde7;
+    --color-texto-secundario: #766c80;
+    --color-etiqueta-limite: #e6d9f7;
+    --color-texto-etiqueta-limite: #49345f;
+    --color-etiqueta-programada: #8060b5;
+    --color-texto-etiqueta-programada: #ffffff;
+    --color-texto-sin-tareas: #8b8195;
+
+    --color-fondo-calendario: #f4effa;
+    --color-borde-calendario: #d8cde7;
+    --color-indicador-programado: #b6a2d3;
+
+    --color-fondo-modal: #faf8ff;
+    --color-texto-modal: #49345f;
+    --color-icono-modal: #e8e0f5;
+    --color-fondo-cancelar: #e6d9f7;
+    --color-texto-cancelar: #49345f;
+    --color-fondo-confirmar: #49345f;
+    --color-texto-confirmar: #ffffff;
+    --color-confirmar-hover: #38264b;
+    --color-overlay: rgba(0, 0, 0, 0.55);
+}
+
+[data-tema="verde"] {
+    --color-fondo: #d2e8d5;
+    --color-superficie: #f8fff8;
+    --color-texto: #263d2b;
+    --color-texto-boton: #ffffff;
+    --color-texto-tabla: #e8f5e9;
+    --color-acento: #548b62;
+    --color-acento-hover: #3f704c;
+    --color-fondo-celda: #f4faf4;
+    --color-borde: #c4d9c7;
+
+    --color-sidebar: #315a3b;
+    --color-sidebar-hover: #24452d;
+    --color-sidebar-borde: #426b4c;
+    --color-sidebar-texto: #ffffff;
+    --color-sidebar-texto-secundario: #c9dfcd;
+    --color-sidebar-acento: #d2e8d5;
+
+    --color-fondo-campo: #ffffff;
+    --color-borde-campo: #548b62;
+    --color-texto-campo: #263d2b;
+
+    --color-tarjeta: #548b62;
+    --color-texto-tarjeta: #e8f5e9;
+    --color-enlace-dashboard: #315a3b;
+    --color-fondo-semanal: #eff8f0;
+    --color-fondo-tarea: #d2e8d5;
+    --color-borde-dashboard: #c4d9c7;
+    --color-texto-secundario: #647b68;
+    --color-etiqueta-limite: #dceee0;
+    --color-texto-etiqueta-limite: #315a3b;
+    --color-etiqueta-programada: #548b62;
+    --color-texto-etiqueta-programada: #ffffff;
+    --color-texto-sin-tareas: #829386;
+
+    --color-fondo-calendario: #eff8f0;
+    --color-borde-calendario: #c4d9c7;
+    --color-indicador-programado: #9bbda2;
+
+    --color-fondo-modal: #f8fff8;
+    --color-texto-modal: #315a3b;
+    --color-icono-modal: #d2e8d5;
+    --color-fondo-cancelar: #e0eee2;
+    --color-texto-cancelar: #315a3b;
+    --color-fondo-confirmar: #315a3b;
+    --color-texto-confirmar: #ffffff;
+    --color-confirmar-hover: #24452d;
+    --color-overlay: rgba(0, 0, 0, 0.55);
+}
+
+[data-tema="oscuro"] {
+    --color-fondo: #211d24;
+    --color-superficie: #302a35;
+    --color-texto: #f5edf5;
+    --color-texto-boton: #ffffff;
+    --color-texto-tabla: #f7eaf2;
+    --color-acento: #a65b83;
+    --color-acento-hover: #854466;
+    --color-fondo-celda: #39323e;
+    --color-borde: #514653;
+
+    --color-sidebar: #17141a;
+    --color-sidebar-hover: #40303f;
+    --color-sidebar-borde: #493545;
+    --color-sidebar-texto: #f5edf5;
+    --color-sidebar-texto-secundario: #cbb9c9;
+    --color-sidebar-acento: #e1a4c4;
+
+    --color-fondo-campo: #39323e;
+    --color-borde-campo: #a65b83;
+    --color-texto-campo: #f5edf5;
+
+    --color-tarjeta: #70415d;
+    --color-texto-tarjeta: #f7eaf2;
+    --color-enlace-dashboard: #e1a4c4;
+    --color-fondo-semanal: #302a35;
+    --color-fondo-tarea: #403542;
+    --color-borde-dashboard: #514653;
+    --color-texto-secundario: #c2b5c2;
+    --color-etiqueta-limite: #553748;
+    --color-texto-etiqueta-limite: #f5dce9;
+    --color-etiqueta-programada: #a65b83;
+    --color-texto-etiqueta-programada: #ffffff;
+    --color-texto-sin-tareas: #aaa0aa;
+
+    --color-fondo-calendario: #302a35;
+    --color-borde-calendario: #514653;
+    --color-indicador-programado: #c08ba8;
+
+    --color-fondo-modal: #302a35;
+    --color-texto-modal: #f5edf5;
+    --color-icono-modal: #493545;
+    --color-fondo-cancelar: #493545;
+    --color-texto-cancelar: #f5edf5;
+    --color-fondo-confirmar: #a65b83;
+    --color-texto-confirmar: #ffffff;
+    --color-confirmar-hover: #854466;
+    --color-overlay: rgba(0, 0, 0, 0.75);
 }

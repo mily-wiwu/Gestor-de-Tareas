@@ -30,10 +30,34 @@
             <br>
             <textarea th:field="*{descripcion}"></textarea>
             <br><br>
-            <label>Fecha límite:</label>
+            <label for="tipoAsignacionFecha">Tipo de asignación de fecha:</label>
             <br>
-            <input type="date" th:field="*{fechaLimite}" required>
+            <select id="tipoAsignacionFecha" name="tipoAsignacionFecha" required>
+                <option value="FECHA_LIMITE"
+                        th:selected="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'}">
+                    Fecha límite
+                </option>
+
+                <option value="DIA_ESPECIFICO"
+                        th:selected="${tarea.tipoAsignacionFecha.name() == 'DIA_ESPECIFICO'}">
+                    Día específico
+                </option>
+            </select>
+
             <br><br>
+
+            <div id="campoFechaLimite">
+                <label for="fechaLimite">Fecha límite:</label>
+                <br>
+                <input type="date" id="fechaLimite" name="fechaLimite" th:value="${tarea.fechaLimite}">
+            </div>
+
+            <div id="campoFechaProgramada">
+                <label for="fechaProgramada">Día específico:</label>
+                <br>
+                <input type="date" id="fechaProgramada" name="fechaProgramada" th:value="${tarea.fechaProgramada}">
+            </div>
+            <br>
             <label>Prioridad:</label>
             <br>
             <select th:field="*{prioridad}">
@@ -63,6 +87,7 @@
     </main>
 
 </div>
-<script th:src="@{/js/sidebar.js}"></script>
-</body>
+
+<script th:src="@{/js/fecha-tarea.js}"></script>
+<script th:src="@{/js/sidebar.js}"></script></body>
 </html>
