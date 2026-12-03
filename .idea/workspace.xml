@@ -7,15 +7,7 @@
     <list default="true" id="d55a83ce-b721-4788-9a22-e6bc6b067b4f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/calendario.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/calendario.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/formularios.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/formularios.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/global.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/global.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/inicio.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/inicio.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/modal.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/modal.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/sidebar.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/sidebar.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/tareas.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/tareas.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/fecha-tarea.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/fecha-tarea.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/editar-tarea.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/editar-tarea.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/fragments/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/fragments/sidebar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/calendario.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/calendario.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +113,7 @@
       <workItem from="1796172701936" duration="419000" />
       <workItem from="1796173190620" duration="1947000" />
       <workItem from="1796187245892" duration="1852000" />
-      <workItem from="1796189184690" duration="1020000" />
+      <workItem from="1796189184690" duration="3919000" />
     </task>
     <servers />
   </component>

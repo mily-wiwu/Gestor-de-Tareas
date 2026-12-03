@@ -48,21 +48,46 @@
                 </div>
 
                 <div class="dias-mes">
-                    <div class="dia-calendario" th:each="dia : ${#numbers.sequence(1, mes.lengthOfMonth())}" th:style="${dia == 1 ? 'grid-column-start: ' + mes.atDay(1).dayOfWeek.value : ''}">
+                    <div class="dia-calendario"
+                         th:each="dia : ${#numbers.sequence(1, mes.lengthOfMonth())}"
+                         th:style="${dia == 1 ? 'grid-column-start: ' + mes.atDay(1).dayOfWeek.value : ''}"
+                         th:attr="data-fecha=${mes.atDay(dia)}">
                         <span th:text="${dia}">1</span>
-                        <div class="indicadores">
-                            <span class="punto limite" th:if="${tieneFechaLimite.get(mes.atDay(dia))}">
-                            </span>
 
-                            <span class="punto programada" th:if="${tieneDiaEspecifico.get(mes.atDay(dia))}">
-                            </span>
+                        <div class="indicadores">
+                            <span th:each="tarea : ${tareasPorFecha.get(mes.atDay(dia))}" class="punto" th:classappend="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'} ? ' limite' : ' programada'"></span>
                         </div>
+
+                        <div class="datos-tareas" hidden>
+                            <span th:each="tarea : ${tareasPorFecha.get(mes.atDay(dia))}" class="titulo-tarea" th:text="${tarea.titulo}"></span>
+                        </div>
+
                     </div>
+
                 </div>
+
             </article>
         </section>
+
+        <div id="modalDia" class="modal-dia" hidden>
+
+            <div class="contenido-modal-dia">
+
+                <button type="button" id="cerrarModalDia"
+                        class="cerrar-modal-dia">
+                    ×
+                </button>
+
+                <h2 id="fechaModal"></h2>
+
+                <div id="listaTareasDia"></div>
+
+            </div>
+
+        </div>
     </main>
 </div>
 <script th:src="@{/js/sidebar.js}"></script>
+<script th:src="@{/js/calendario.js}"></script>
 </body>
 </html>
