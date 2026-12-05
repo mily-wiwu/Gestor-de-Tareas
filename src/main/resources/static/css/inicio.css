@@ -1,3 +1,8 @@
+.lista-tareas-dia > .tarjeta-tarea-dia,
+.lista-tareas-dia > .tarjeta-evento-dia {
+    margin: 0;
+}
+
 .estadisticas {
     display: grid;
     grid-template-columns: repeat(4, 200px);
@@ -117,4 +122,29 @@
     text-align: center;
     color: var(--color-texto-sin-tareas);
     font-size: 13px;
+}
+
+.tarjeta-evento-dia {
+    background-color: var(--color-fondo-evento);
+    border-radius: 7px;
+    padding: 10px;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-evento-dia h4 {
+    margin: 0 0 8px;
+}
+
+.tarjeta-evento-dia span {
+    font-size: 0.85rem;
+    color: var(--color-texto);
+}
+
+.tipo-hora {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background-color: var(--color-etiqueta-programada);
+    color: var(--color-texto-etiqueta-programada);
 }

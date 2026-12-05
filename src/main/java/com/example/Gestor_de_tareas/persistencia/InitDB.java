@@ -44,6 +44,16 @@ public class InitDB {
             );
         """);
 
+        st.execute("""
+            create table if not exists evento (
+                id integer primary key autoincrement,
+                titulo text not null,
+                descripcion text,
+                fecha text not null,
+                hora text
+            );
+        """);
+
         agregarColumnaSiNoExiste(
                 conn, "tipoAsignacionFecha", "TEXT NOT NULL DEFAULT 'FECHA_LIMITE'"
         );

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/eventos.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/formularios.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" th:href="@{/css/modal.css}">
+    <title>Evento</title>
+
+
+</head>
+<body>
+<h1>Mis Eventos</h1>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="contenido-principal">
+
+        <p th:if="${#lists.isEmpty(eventos)}">
+            No hay eventos registrados.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(eventos)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="evento : ${eventos}">
+                <td th:text="${evento.id}"></td>
+                <td th:text="${evento.titulo}"></td>
+                <td th:text="${evento.descripcion != null and !evento.descripcion.isBlank() ? evento.descripcion : 'Sin descripción'}"></td>
+                <td th:text="${evento.fecha}"></td>
+                <td th:text="${evento.hora != null ? evento.hora : 'Sin hora'}"></td>
+                <td>
+                    <a class="boton boton-pequeno"
+                       th:href="@{/gestor-de-tareas/eventos/editar/{id}(id=${evento.id})}">
+                        Editar
+                    </a>
+
+                    <form th:action="@{/gestor-de-tareas/eventos/eliminar}"
+                          method="post"
+                          class="formulario-confirmacion"
+                          data-titulo="¿Eliminar este evento?"
+                          data-mensaje="Esta acción eliminará permanentemente el evento. ¿Estás seguro de que deseas continuar?"
+                          data-boton="Eliminar">
+
+                        <input type="hidden" name="id" th:value="${evento.id}">
+
+                        <button type="submit" class="boton boton-pequeno">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <a class="boton" th:href="@{/gestor-de-tareas/eventos/nuevo}">Crear Evento</a>
+        <a class="boton" th:href="@{/gestor-de-tareas}">Volver al inicio</a>
+
+    </main>
+
+</div>
+<script th:src="@{/js/sidebar.js}"></script>
+<div th:replace="~{fragments/modal-confirmacion :: modalConfirmacion}"></div>
+<script th:src="@{/js/modal.js}"></script>
+</body>
+</html>

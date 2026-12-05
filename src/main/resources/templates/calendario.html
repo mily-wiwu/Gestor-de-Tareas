@@ -17,7 +17,7 @@
     <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
     <main class="contenido-principal">
-        <h1>Calendario de tareas</h1>
+        <h1>Calendario</h1>
 
         <section class="calendarios">
             <article class="calendario-mes" th:each="mes : ${mesesCalendario}">
@@ -34,6 +34,11 @@
                     <div class="elemento-leyenda">
                         <span class="punto programada"></span>
                         <span>Día específico</span>
+                    </div>
+
+                    <div class="elemento-leyenda">
+                        <span class="punto evento"></span>
+                        <span>Evento</span>
                     </div>
                 </div>
 
@@ -56,12 +61,17 @@
 
                         <div class="indicadores">
                             <span th:each="tarea : ${tareasPorFecha.get(mes.atDay(dia))}" class="punto" th:classappend="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'} ? ' limite' : ' programada'"></span>
+
+                            <span th:each="evento : ${eventosPorFecha.get(mes.atDay(dia))}" class="punto evento"></span>
                         </div>
 
                         <div class="datos-tareas" hidden>
                             <span th:each="tarea : ${tareasPorFecha.get(mes.atDay(dia))}" class="titulo-tarea" th:text="${tarea.titulo}"></span>
                         </div>
 
+                        <div class="datos-eventos" hidden>
+                            <span th:each="evento : ${eventosPorFecha.get(mes.atDay(dia))}" class="titulo-evento" th:text="${evento.titulo}" th:attr="data-hora=${evento.hora}"></span>
+                        </div>
                     </div>
 
                 </div>
@@ -80,7 +90,15 @@
 
                 <h2 id="fechaModal"></h2>
 
-                <div id="listaTareasDia"></div>
+                <div class="seccion-modal">
+                    <h3>Tareas</h3>
+                    <div id="listaTareasDia"></div>
+                </div>
+
+                <div class="seccion-modal">
+                    <h3>Eventos</h3>
+                    <div id="listaEventosDia"></div>
+                </div>
 
             </div>
 

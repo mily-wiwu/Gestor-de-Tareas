@@ -17,7 +17,7 @@
     --color-texto-secundario: #777777;
     --color-etiqueta-limite: #f5d9dc;
     --color-texto-etiqueta-limite: #702a35;
-    --color-etiqueta-programada: #702a35;
+    --color-etiqueta-programada: #f69aa9;
     --color-texto-etiqueta-programada: #f5d9dc;
     --color-texto-sin-tareas: #999999;
     --color-sidebar: #702a35;
@@ -32,6 +32,7 @@
     --color-fondo-calendario: #ffeded;
     --color-borde-calendario: #dddddd;
     --color-indicador-programado: #d3acac;
+    --color-indicador-evento: #e65c68;
     --color-fondo-modal: #ffffff;
     --color-texto-modal: #702a35;
     --color-icono-modal: #f6c8cf;
@@ -41,6 +42,8 @@
     --color-texto-confirmar: #ffd9d9;
     --color-confirmar-hover: #5b1f28;
     --color-overlay: rgba(0, 0, 0, 0.55);
+    --punto-evento: #b6204b;
+    --color-fondo-evento: #e885a2;
 }
 
 body {
@@ -140,13 +143,14 @@ tr {
     --color-texto-secundario: #766c80;
     --color-etiqueta-limite: #e6d9f7;
     --color-texto-etiqueta-limite: #49345f;
-    --color-etiqueta-programada: #8060b5;
+    --color-etiqueta-programada: #ba92fd;
     --color-texto-etiqueta-programada: #ffffff;
     --color-texto-sin-tareas: #8b8195;
 
     --color-fondo-calendario: #f4effa;
     --color-borde-calendario: #d8cde7;
     --color-indicador-programado: #b6a2d3;
+    --color-indicador-evento: #965ce6;
 
     --color-fondo-modal: #faf8ff;
     --color-texto-modal: #49345f;
@@ -157,6 +161,8 @@ tr {
     --color-texto-confirmar: #ffffff;
     --color-confirmar-hover: #38264b;
     --color-overlay: rgba(0, 0, 0, 0.55);
+    --punto-evento: #6d20b6;
+    --color-fondo-evento: #a981e7;
 }
 
 [data-tema="verde"] {
@@ -190,13 +196,14 @@ tr {
     --color-texto-secundario: #647b68;
     --color-etiqueta-limite: #dceee0;
     --color-texto-etiqueta-limite: #315a3b;
-    --color-etiqueta-programada: #548b62;
+    --color-etiqueta-programada: #a2fdba;
     --color-texto-etiqueta-programada: #ffffff;
     --color-texto-sin-tareas: #829386;
 
     --color-fondo-calendario: #eff8f0;
     --color-borde-calendario: #c4d9c7;
     --color-indicador-programado: #9bbda2;
+    --color-indicador-evento: #438643;
 
     --color-fondo-modal: #f8fff8;
     --color-texto-modal: #315a3b;
@@ -207,6 +214,8 @@ tr {
     --color-texto-confirmar: #ffffff;
     --color-confirmar-hover: #24452d;
     --color-overlay: rgba(0, 0, 0, 0.55);
+    --punto-evento: #22a44b;
+    --color-fondo-evento: #83de8f;
 }
 
 [data-tema="oscuro"] {
@@ -240,13 +249,14 @@ tr {
     --color-texto-secundario: #c2b5c2;
     --color-etiqueta-limite: #553748;
     --color-texto-etiqueta-limite: #f5dce9;
-    --color-etiqueta-programada: #a65b83;
+    --color-etiqueta-programada: #792d6c;
     --color-texto-etiqueta-programada: #ffffff;
     --color-texto-sin-tareas: #aaa0aa;
 
     --color-fondo-calendario: #302a35;
     --color-borde-calendario: #514653;
     --color-indicador-programado: #c08ba8;
+    --color-indicador-evento: #b536a8;
 
     --color-fondo-modal: #302a35;
     --color-texto-modal: #f5edf5;
@@ -257,4 +267,7 @@ tr {
     --color-texto-confirmar: #ffffff;
     --color-confirmar-hover: #854466;
     --color-overlay: rgba(0, 0, 0, 0.75);
+    --punto-evento: #942392;
+    --color-fondo-evento: #562552;
+
 }

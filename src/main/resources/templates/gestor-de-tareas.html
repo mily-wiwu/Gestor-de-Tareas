@@ -88,26 +88,32 @@
 
                     </div>
 
+
                     <div class="lista-tareas-dia">
-                        <div class="tarjeta-tarea-dia"
-                             th:each="tarea : ${tareasPorDia.get(dia)}">
+                        <div class="tarjeta-tarea-dia" th:each="tarea : ${tareasPorDia.get(dia)}">
                             <h4 th:text="${tarea.titulo}">
                                 Título de tarea
                             </h4>
 
-                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'}" class="tipo-fecha limite">
-                                 Fecha límite
-                            </span>
+                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'}" class="tipo-fecha limite">Fecha límite</span>
 
-                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'DIA_ESPECIFICO'}" class="tipo-fecha programada">
-                                Día específico
-                            </span>
-
+                            <span th:if="${tarea.tipoAsignacionFecha.name() == 'DIA_ESPECIFICO'}" class="tipo-fecha programada">Día específico</span>
                         </div>
-                        <p th:if="${#lists.isEmpty(tareasPorDia.get(dia))}"
-                           class="sin-tareas">
-                            Sin tareas
+
+                        <div class="tarjeta-evento-dia" th:each="evento : ${eventosPorDia.get(dia)}">
+                            <h4 th:text="${evento.titulo}">
+                                Título del evento
+                            </h4>
+
+                            <span th:if="${evento.hora != null}" class="tipo-hora" th:text="${evento.hora}">10:30</span>
+
+                            <span th:if="${evento.hora == null}" class="tipo-hora">Sin hora definida</span>
+                        </div>
+
+                        <p th:if="${#lists.isEmpty(tareasPorDia.get(dia)) and #lists.isEmpty(eventosPorDia.get(dia))}" class="sin-tareas">
+                            Sin actividades
                         </p>
+
                     </div>
                 </article>
             </div>

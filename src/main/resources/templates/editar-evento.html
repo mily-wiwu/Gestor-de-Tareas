@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/formularios.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <title>Editar evento</title>
+</head>
+<body>
+<h1>Editar evento</h1>
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="contenido-principal">
+
+        <form th:action="@{/gestor-de-tareas/eventos/editar}" th:object="${evento}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Título:</label>
+            <br>
+            <input type="text" th:field="*{titulo}" required>
+            <br><br>
+            <label>Descripción:</label>
+            <br>
+            <textarea th:field="*{descripcion}"></textarea>
+            <br><br>
+            <label>Fecha:</label>
+            <br>
+            <input type="date" th:field="*{fecha}" required>
+            <br><br>
+            <label>Hora:</label>
+            <input type="time" th:field="*{hora}">
+            <br><br>
+            <button type="submit" class="boton">Guardar cambios</button>
+
+        </form>
+
+        <a class="boton" th:href="@{/gestor-de-tareas/eventos}">Cancelar</a>
+
+
+    </main>
+
+</div>
+<script th:src="@{/js/sidebar.js}"></script></body>
+</html>

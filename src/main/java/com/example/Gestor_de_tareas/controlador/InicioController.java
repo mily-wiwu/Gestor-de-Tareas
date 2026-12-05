@@ -1,6 +1,7 @@
 package com.example.Gestor_de_tareas.controlador;
 
 import com.example.Gestor_de_tareas.modelo.EstadisticasTareas;
+import com.example.Gestor_de_tareas.servicio.EventoService;
 import com.example.Gestor_de_tareas.servicio.TareaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,9 +13,10 @@ import java.time.*;
 @Controller
 public class InicioController {
     private final TareaService tareaService;
-
-    public InicioController(TareaService tareaService) {
+    private final EventoService eventoService;
+    public InicioController(TareaService tareaService, EventoService eventoService) {
         this.tareaService =tareaService;
+        this.eventoService = eventoService;
     }
 
     @GetMapping("/gestor-de-tareas")
@@ -22,6 +24,7 @@ public class InicioController {
         EstadisticasTareas estadisticas = tareaService.calcularSituacionTareas();
         LocalDate hoy = LocalDate.now();
         List<Tarea> tareas = tareaService.listarTareasCalendario();
+        List<Evento> eventos = eventoService.listarEventos();
         List<YearMonth> mesesCalendario = new ArrayList<>();
         YearMonth mesActual = YearMonth.from(hoy);
         mesesCalendario.add(mesActual);
@@ -29,11 +32,16 @@ public class InicioController {
         Map<LocalDate, List<Tarea>> tareasPorFecha = new HashMap<>();
         List<LocalDate> diasSemana = new ArrayList<>();
         Map<LocalDate, List<Tarea>> tareasPorDia = new LinkedHashMap<>();
+        Map<LocalDate, List<Evento>> eventosPorFecha = new HashMap<>();
+        Map<LocalDate, List<Evento>> eventosPorDia = new LinkedHashMap<>();
+        eventos = eventoService.ordenarEventosPorHora(eventos);
+
 
         for (YearMonth mes : mesesCalendario) {
             for (int dia = 1; dia <= mes.lengthOfMonth(); dia++) {
                 LocalDate fecha = mes.atDay(dia);
                 tareasPorFecha.put(fecha, new ArrayList<>());
+                eventosPorFecha.put(fecha, new ArrayList<>());
             }
         }
 
@@ -41,6 +49,7 @@ public class InicioController {
             LocalDate dia = hoy.plusDays(i);
             diasSemana.add(dia);
             tareasPorDia.put(dia, new ArrayList<>());
+            eventosPorDia.put(dia, new ArrayList<>());
         }
 
         for (Tarea tarea : tareas) {
@@ -101,11 +110,25 @@ public class InicioController {
             }
         }
 
+        for (Evento evento : eventos) {
+            LocalDate fecha = evento.getFecha();
+
+            if (eventosPorFecha.containsKey(fecha)) {
+                eventosPorFecha.get(fecha).add(evento);
+            }
+
+            if (eventosPorDia.containsKey(fecha)) {
+                eventosPorDia.get(fecha).add(evento);
+            }
+        }
+
         model.addAttribute("mesesCalendario", mesesCalendario);
         model.addAttribute("tareasPorFecha", tareasPorFecha);
         model.addAttribute("estadisticas", estadisticas);
         model.addAttribute("diasSemana", diasSemana);
         model.addAttribute("tareasPorDia", tareasPorDia);
+        model.addAttribute("eventosPorFecha", eventosPorFecha);
+        model.addAttribute("eventosPorDia", eventosPorDia);
 
         return "gestor-de-tareas";
     }
@@ -115,18 +138,21 @@ public class InicioController {
     public String verCalendario(Model model) {
         LocalDate hoy = LocalDate.now();
         List<Tarea> tareas = tareaService.listarTareasCalendario();
+        List<Evento> eventos = eventoService.listarEventos();
         List<YearMonth> mesesCalendario = new ArrayList<>();
         YearMonth mesActual = YearMonth.from(hoy);
         mesesCalendario.add(mesActual);
         mesesCalendario.add(mesActual.plusMonths(1));
-
         Map<LocalDate, List<Tarea>> tareasPorFecha = new HashMap<>();
         Map<LocalDate, Boolean> tieneFechaLimite = new HashMap<>();
         Map<LocalDate, Boolean> tieneDiaEspecifico = new HashMap<>();
+        Map<LocalDate, List<Evento>> eventosPorFecha = new HashMap<>();
+        eventos = eventoService.ordenarEventosPorHora(eventos);
 
         for (YearMonth mes : mesesCalendario) {
             for (int dia = 1; dia <= mes.lengthOfMonth(); dia++) {
                 LocalDate fecha = mes.atDay(dia);
+                eventosPorFecha.put(fecha, new ArrayList<>());
                 tareasPorFecha.put(fecha, new ArrayList<>());
                 tieneFechaLimite.put(fecha, false);
                 tieneDiaEspecifico.put(fecha, false);
@@ -167,10 +193,19 @@ public class InicioController {
             }
         }
 
+        for (Evento evento : eventos) {
+            LocalDate fecha = evento.getFecha();
+
+            if (eventosPorFecha.containsKey(fecha)) {
+                eventosPorFecha.get(fecha).add(evento);
+            }
+        }
+
         model.addAttribute("mesesCalendario", mesesCalendario);
         model.addAttribute("tareasPorFecha", tareasPorFecha);
         model.addAttribute("tieneFechaLimite", tieneFechaLimite);
         model.addAttribute("tieneDiaEspecifico", tieneDiaEspecifico);
+        model.addAttribute("eventosPorFecha", eventosPorFecha);
 
         return "calendario";
     }

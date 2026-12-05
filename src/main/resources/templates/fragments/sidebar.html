@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/css/sidebar.css}">
@@ -34,7 +34,7 @@
         <div class="grupo-nav">
             <a th:href="@{/gestor-de-tareas/tareas}" class="enlace-nav">
                 <img th:src="@{/img/iconos/tareas.png}" alt="Tareas" class="icono-sidebar">
-                <span class="texto-nav">Tareas</span>
+                <span class="texto-nav">Planificacion</span>
             </a>
 
             <div class="subnav">
@@ -48,6 +48,14 @@
 
                 <a th:href="@{/gestor-de-tareas/tareas/nueva}">
                     <span class="texto-nav">Crear tarea</span>
+                </a>
+
+                <a th:href="@{/gestor-de-tareas/eventos}">
+                    <span class="texto-nav">Ver eventos</span>
+                </a>
+
+                <a th:href="@{/gestor-de-tareas/eventos/nuevo}">
+                    <span class="texto-nav">Crear evento</span>
                 </a>
             </div>
         </div>
