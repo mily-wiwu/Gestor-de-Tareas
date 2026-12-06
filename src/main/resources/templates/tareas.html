@@ -80,8 +80,12 @@
                     Título
                 </option>
 
-                <option value="fecha" th:selected="${criterioOrden == 'fecha'}">
-                    Fecha límite
+                <option value="fechaInicio" th:selected="${criterioOrden == 'fechaInicio'}">
+                    Fecha Inicio
+                </option>
+
+                <option value="fechaLimite" th:selected="${criterioOrden == 'fechaLimite'}">
+                    Fecha Límite
                 </option>
 
                 <option value="prioridad" th:selected="${criterioOrden == 'prioridad'}">
@@ -154,8 +158,17 @@
                 </td>
                 <td th:text="${#strings.replace(tarea.estado.name(), '_', ' ')}"></td>
                 <td th:text="${tarea.prioridad}"></td>
-                <td th:text="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE' ? tarea.fechaLimite : tarea.fechaProgramada}"></td>
+                <td>
+                    <div th:if="${tarea.tipoAsignacionFecha.name() == 'FECHA_LIMITE'}">
+                        <span>Inicio: <strong th:text="${tarea.fechaInicio}"></strong></span>
+                        <br>
+                        <span>Límite: <strong th:text="${tarea.fechaLimite}"></strong></span>
+                    </div>
 
+                    <div th:if="${tarea.tipoAsignacionFecha.name() == 'DIA_ESPECIFICO'}">
+                        <span th:text="${tarea.fechaProgramada}"></span>
+                    </div>
+                </td>
                 <td>
                     <form th:action="@{/gestor-de-tareas/tareas/estado}" method="post">
                         <input type="hidden" name="id" th:value="${tarea.id}">

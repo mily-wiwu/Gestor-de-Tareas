@@ -1,38 +1,41 @@
-const tipoAsignacion = document.getElementById("tipoAsignacionFecha");
-
+const tipoAsignacionFecha = document.getElementById("tipoAsignacionFecha");
+const campoFechaInicio = document.getElementById("campoFechaInicio");
 const campoFechaLimite = document.getElementById("campoFechaLimite");
 const campoFechaProgramada = document.getElementById("campoFechaProgramada");
-
+const fechaInicio = document.getElementById("fechaInicio");
 const fechaLimite = document.getElementById("fechaLimite");
 const fechaProgramada = document.getElementById("fechaProgramada");
 
-function cambiarCampoFecha() {
+function actualizarCamposFecha() {
+    const tipo = tipoAsignacionFecha.value;
 
-    const tipo = tipoAsignacion.value;
-
+    campoFechaInicio.style.display = "none";
     campoFechaLimite.style.display = "none";
     campoFechaProgramada.style.display = "none";
 
+    // Desactivar obligatoriedad
+    fechaInicio.required = false;
     fechaLimite.required = false;
     fechaProgramada.required = false;
 
-    fechaLimite.disabled = true;
-    fechaProgramada.disabled = true;
-
     if (tipo === "FECHA_LIMITE") {
 
+        campoFechaInicio.style.display = "block";
         campoFechaLimite.style.display = "block";
+
+        fechaInicio.required = true;
         fechaLimite.required = true;
-        fechaLimite.disabled = false;
+
+        fechaProgramada.value = "";
 
     } else if (tipo === "DIA_ESPECIFICO") {
-
         campoFechaProgramada.style.display = "block";
         fechaProgramada.required = true;
-        fechaProgramada.disabled = false;
+        fechaInicio.value = "";
+        fechaLimite.value = "";
     }
 }
 
-tipoAsignacion.addEventListener("change", cambiarCampoFecha);
+tipoAsignacionFecha.addEventListener("change", actualizarCamposFecha);
 
-cambiarCampoFecha();
+actualizarCamposFecha();

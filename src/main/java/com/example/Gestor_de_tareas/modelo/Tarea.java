@@ -12,16 +12,18 @@ public class Tarea {
     private LocalDate fechaLimite;
     private TipoAsignacionFecha tipoAsignacionFecha;
     private LocalDate fechaProgramada;
+    private LocalDate fechaInicio;
     private EstadoTarea estado;
     private Prioridad prioridad;
     private Categoria categoria;
     private Usuario usuario;
 
-    public Tarea(int id, String titulo, String descripcion, LocalDate fechaCreacion, LocalDate fechaLimite, TipoAsignacionFecha tipoAsignacionFecha, LocalDate fechaProgramada, EstadoTarea estado, Prioridad prioridad, Categoria categoria, Usuario usuario) {
+    public Tarea(int id, String titulo, String descripcion, LocalDate fechaCreacion, LocalDate fechaInicio, LocalDate fechaLimite, TipoAsignacionFecha tipoAsignacionFecha, LocalDate fechaProgramada,  EstadoTarea estado, Prioridad prioridad, Categoria categoria, Usuario usuario) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.fechaCreacion = fechaCreacion;
+        this.fechaInicio = fechaInicio;
         this.fechaLimite = fechaLimite;
         this.tipoAsignacionFecha = tipoAsignacionFecha;
         this.fechaProgramada = fechaProgramada;
@@ -61,6 +63,14 @@ public class Tarea {
 
     public Categoria getCategoria() {
         return categoria;
+    }
+
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        this.fechaInicio = fechaInicio;
     }
 
     public void setTitulo(String titulo) {

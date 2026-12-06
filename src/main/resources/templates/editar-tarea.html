@@ -46,13 +46,19 @@
 
             <br><br>
 
-            <div id="campoFechaLimite">
+            <div id="campoFechaInicio" style="display: none;">
+                <label for="fechaInicio">Fecha Inicio:</label>
+                <br>
+                <input type="date" id="fechaInicio" name="fechaInicio" th:value="${tarea.fechaInicio}">
+            </div>
+
+            <div id="campoFechaLimite" style="display: none;">
                 <label for="fechaLimite">Fecha límite:</label>
                 <br>
                 <input type="date" id="fechaLimite" name="fechaLimite" th:value="${tarea.fechaLimite}">
             </div>
 
-            <div id="campoFechaProgramada">
+            <div id="campoFechaProgramada" style="display: none;">
                 <label for="fechaProgramada">Día específico:</label>
                 <br>
                 <input type="date" id="fechaProgramada" name="fechaProgramada" th:value="${tarea.fechaProgramada}">

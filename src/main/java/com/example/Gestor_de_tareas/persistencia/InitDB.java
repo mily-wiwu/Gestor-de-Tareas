@@ -32,13 +32,14 @@ public class InitDB {
                 titulo TEXT,
                 descripcion TEXT,
                 fechaCreacion TEXT,
+                fechaInicio TEXT,
                 fechaLimite TEXT,
                 tipoAsignacionFecha TEXT NOT NULL DEFAULT 'FECHA_LIMITE',
                 fechaProgramada TEXT,
                 estado TEXT,
                 prioridad TEXT,
                 categoria_id INTEGER NOT NULL,
-                usuario_id INTEGER,
+                usuario_id TEXT,
                 FOREIGN KEY (categoria_id) REFERENCES categoria(id),
                 FOREIGN KEY (usuario_id) REFERENCES usuario(id)
             );
@@ -60,6 +61,10 @@ public class InitDB {
 
         agregarColumnaSiNoExiste(
                 conn, "fechaProgramada", "TEXT"
+        );
+
+        agregarColumnaSiNoExiste(
+                conn, "fechaInicio", "TEXT"
         );
 
         st.close();

@@ -53,10 +53,13 @@ public class InicioController {
         }
 
         for (Tarea tarea : tareas) {
+
             if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
+
+                LocalDate fechaInicio = tarea.getFechaInicio();
                 LocalDate fechaLimite = tarea.getFechaLimite();
 
-                if (fechaLimite == null) {
+                if (fechaInicio == null || fechaLimite == null) {
                     continue;
                 }
 
@@ -65,13 +68,19 @@ public class InicioController {
                     continue;
                 }
 
-                for (LocalDate fecha = hoy; !fecha.isAfter(fechaLimite); fecha = fecha.plusDays(1)) {
+                LocalDate inicio = fechaInicio.isBefore(hoy) ? hoy : fechaInicio;
+
+                for (LocalDate fecha = inicio;
+                     !fecha.isAfter(fechaLimite);
+                     fecha = fecha.plusDays(1)) {
+
                     if (tareasPorDia.containsKey(fecha)) {
                         tareasPorDia.get(fecha).add(tarea);
                     }
                 }
 
             } else if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
+
                 LocalDate fechaProgramada = tarea.getFechaProgramada();
 
                 if (fechaProgramada != null && tareasPorDia.containsKey(fechaProgramada)) {
@@ -81,10 +90,13 @@ public class InicioController {
         }
 
         for (Tarea tarea : tareas) {
+
             if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
+
+                LocalDate fechaInicio = tarea.getFechaInicio();
                 LocalDate fechaLimite = tarea.getFechaLimite();
 
-                if (fechaLimite == null) {
+                if (fechaInicio == null || fechaLimite == null) {
                     continue;
                 }
 
@@ -93,7 +105,9 @@ public class InicioController {
                     continue;
                 }
 
-                for (LocalDate fecha = hoy;
+                LocalDate inicio = fechaInicio.isBefore(hoy) ? hoy : fechaInicio;
+
+                for (LocalDate fecha = inicio;
                      !fecha.isAfter(fechaLimite);
                      fecha = fecha.plusDays(1)) {
 
@@ -101,7 +115,9 @@ public class InicioController {
                         tareasPorFecha.get(fecha).add(tarea);
                     }
                 }
+
             } else if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
+
                 LocalDate fechaProgramada = tarea.getFechaProgramada();
 
                 if (fechaProgramada != null && tareasPorFecha.containsKey(fechaProgramada)) {
@@ -160,10 +176,12 @@ public class InicioController {
         }
 
         for (Tarea tarea : tareas) {
+
             if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
+                LocalDate fechaInicio = tarea.getFechaInicio();
                 LocalDate fechaLimite = tarea.getFechaLimite();
 
-                if (fechaLimite == null) {
+                if (fechaInicio == null || fechaLimite == null) {
                     continue;
                 }
 
@@ -173,7 +191,9 @@ public class InicioController {
                     continue;
                 }
 
-                for (LocalDate fecha = hoy;
+                LocalDate inicio = fechaInicio.isBefore(hoy) ? hoy : fechaInicio;
+
+                for (LocalDate fecha = inicio;
                      !fecha.isAfter(fechaLimite);
                      fecha = fecha.plusDays(1)) {
 

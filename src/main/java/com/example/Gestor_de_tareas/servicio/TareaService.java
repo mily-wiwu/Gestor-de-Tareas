@@ -1,5 +1,6 @@
 package com.example.Gestor_de_tareas.servicio;
 
+import com.example.Gestor_de_tareas.excepciones.TareaInvalidaException;
 import com.example.Gestor_de_tareas.excepciones.TareaNoEncontradaException;
 import com.example.Gestor_de_tareas.modelo.*;
 import com.example.Gestor_de_tareas.persistencia.dao.TareaDAO;
@@ -23,6 +24,7 @@ public class TareaService {
     }
 
     public boolean agregarTarea(Tarea tarea) {
+        validarFechas(tarea);
         return tareaDAO .guardar(tarea);
     }
 
@@ -42,6 +44,7 @@ public class TareaService {
     }
 
     public void modificarTarea(Tarea tarea) {
+        validarFechas(tarea);
         tareaDAO.actualizar(tarea);
     }
 
@@ -53,8 +56,42 @@ public class TareaService {
         return tareaDAO.buscarConFiltros(titulo, criterioFiltro, valorFiltro, criterioOrden, direccionOrden);
     }
 
+    private void validarFechas(Tarea tarea) {
+        if (tarea == null) {
+            throw new TareaInvalidaException("La tarea no puede ser nula");
+        }
+
+        if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
+            LocalDate fechaInicio = tarea.getFechaInicio();
+            LocalDate fechaLimite = tarea.getFechaLimite();
+
+            if (fechaInicio == null || fechaLimite == null) {
+                throw new TareaInvalidaException("La tarea debe tener fecha de inicio y fecha límite");
+            }
+
+            if (fechaInicio.isAfter(fechaLimite)) {
+                throw new TareaInvalidaException("La fecha de inicio no puede ser posterior a la fecha límite");
+            }
+
+            if (tarea.getFechaProgramada() != null) {
+                throw new TareaInvalidaException("Una tarea con fecha límite no debe tener día específico");
+            }
+
+        } else if (tarea.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
+            if (tarea.getFechaProgramada() == null ||
+                    tarea.getFechaInicio() != null ||
+                    tarea.getFechaLimite() != null) {
+
+                throw new TareaInvalidaException("Una tarea con día específico debe tener únicamente una fecha programada");
+            }
+
+        } else {
+            throw new TareaInvalidaException("Tipo de asignación de fecha inválido");
+        }
+    }
+
     public SituacionTemporal diasRestantes(Tarea tarea, EstadoTarea estadoTarea) {
-        if (estadoTarea == EstadoTarea.COMPLETADA) {
+        if (estadoTarea == EstadoTarea.COMPLETADA || estadoTarea == EstadoTarea.CANCELADA) {
             return null;
         }
 

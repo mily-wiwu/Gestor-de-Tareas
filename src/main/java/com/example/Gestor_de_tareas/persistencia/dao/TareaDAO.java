@@ -28,24 +28,23 @@ public class TareaDAO {
         }
 
         if (t.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
-
-            if (t.getFechaLimite() == null || t.getFechaProgramada() != null) {
+            if (t.getFechaLimite() == null || t.getFechaInicio() == null || t.getFechaProgramada() != null) {
                 throw new IllegalArgumentException("Fecha límite inválida");
             }
 
         } else if (t.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
 
-            if (t.getFechaProgramada() == null || t.getFechaLimite() != null) {
+            if (t.getFechaProgramada() == null || t.getFechaLimite() != null || t.getFechaInicio() != null) {
                 throw new IllegalArgumentException("Fecha programada inválida");
             }
         }
 
         String sql = """
         INSERT INTO tarea(
-            titulo, descripcion, fechaCreacion, fechaLimite,
+            titulo, descripcion, fechaCreacion, fechaInicio, fechaLimite,
             tipoAsignacionFecha, fechaProgramada,
             estado, prioridad, categoria_id, usuario_id
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """;
 
         try (Connection conn = ConexionSQLite.conectar();
@@ -55,28 +54,34 @@ public class TareaDAO {
             ps.setString(2, t.getDescripcion());
             ps.setString(3, t.getFechaCreacion().toString());
 
-            if (t.getFechaLimite() == null) {
+            if (t.getFechaInicio() == null) {
                 ps.setNull(4, Types.VARCHAR);
             } else {
-                ps.setString(4, t.getFechaLimite().toString());
+                ps.setString(4, t.getFechaInicio().toString());
             }
 
-            ps.setString(5, t.getTipoAsignacionFecha().name());
+            if (t.getFechaLimite() == null) {
+                ps.setNull(5, Types.VARCHAR);
+            } else {
+                ps.setString(5, t.getFechaLimite().toString());
+            }
+
+            ps.setString(6, t.getTipoAsignacionFecha().name());
 
             if (t.getFechaProgramada() == null) {
-                ps.setNull(6, Types.VARCHAR);
+                ps.setNull(7, Types.VARCHAR);
             } else {
-                ps.setString(6, t.getFechaProgramada().toString());
+                ps.setString(7, t.getFechaProgramada().toString());
             }
 
-            ps.setString(7, t.getEstado().name());
-            ps.setString(8, t.getPrioridad().name());
-            ps.setInt(9, t.getCategoria().getId());
+            ps.setString(8, t.getEstado().name());
+            ps.setString(9, t.getPrioridad().name());
+            ps.setInt(10, t.getCategoria().getId());
 
             if (t.getUsuario() == null) {
-                ps.setNull(10, Types.VARCHAR);
+                ps.setNull(11, Types.VARCHAR);
             } else {
-                ps.setString(10, t.getUsuario().getId());
+                ps.setString(11, t.getUsuario().getId());
             }
 
             ps.executeUpdate();
@@ -144,23 +149,23 @@ public class TareaDAO {
             usuario = new Usuario(rs.getString("usuario_id"), rs.getString("usuario_nombre"));
         }
 
+        String fechaInicio = rs.getString("fechaInicio");
         String fechaLimite = rs.getString("fechaLimite");
         String fechaProgramada = rs.getString("fechaProgramada");
 
-        return new Tarea(rs.getInt("id"), rs.getString("titulo"), rs.getString("descripcion"), LocalDate.parse(rs.getString("fechaCreacion")), fechaLimite != null ? LocalDate.parse(fechaLimite) : null, TipoAsignacionFecha.valueOf(rs.getString("tipoAsignacionFecha")), fechaProgramada != null ? LocalDate.parse(fechaProgramada) : null, EstadoTarea.valueOf(rs.getString("estado")), Prioridad.valueOf(rs.getString("prioridad")), categoria, usuario);
+        return new Tarea(rs.getInt("id"), rs.getString("titulo"), rs.getString("descripcion"), LocalDate.parse(rs.getString("fechaCreacion")), fechaInicio != null ? LocalDate.parse(fechaInicio) : null, fechaLimite != null ? LocalDate.parse(fechaLimite) : null, TipoAsignacionFecha.valueOf(rs.getString("tipoAsignacionFecha")), fechaProgramada != null ? LocalDate.parse(fechaProgramada) : null, EstadoTarea.valueOf(rs.getString("estado")), Prioridad.valueOf(rs.getString("prioridad")), categoria, usuario);
     }
 
     public void actualizar(Tarea t) {
 
         if (t.getTipoAsignacionFecha() == TipoAsignacionFecha.FECHA_LIMITE) {
 
-            if (t.getFechaLimite() == null || t.getFechaProgramada() != null) {
+            if (t.getFechaLimite() == null || t.getFechaInicio() == null || t.getFechaProgramada() != null) {
                 throw new IllegalArgumentException("Fecha límite inválida");
             }
 
         } else if (t.getTipoAsignacionFecha() == TipoAsignacionFecha.DIA_ESPECIFICO) {
-
-            if (t.getFechaProgramada() == null || t.getFechaLimite() != null) {
+            if (t.getFechaProgramada() == null || t.getFechaLimite() != null || t.getFechaInicio() != null) {
                 throw new IllegalArgumentException("Fecha programada inválida");
             }
         }
@@ -169,6 +174,7 @@ public class TareaDAO {
         UPDATE tarea
         SET titulo = ?,
             descripcion = ?,
+            fechaInicio = ?,
             fechaLimite = ?,
             tipoAsignacionFecha = ?,
             fechaProgramada = ?,
@@ -184,30 +190,36 @@ public class TareaDAO {
             ps.setString(1, t.getTitulo());
             ps.setString(2, t.getDescripcion());
 
-            if (t.getFechaLimite() == null) {
+            if (t.getFechaInicio() == null) {
                 ps.setNull(3, Types.VARCHAR);
             } else {
-                ps.setString(3, t.getFechaLimite().toString());
+                ps.setString(3, t.getFechaInicio().toString());
             }
 
-            ps.setString(4, t.getTipoAsignacionFecha().name());
+            if (t.getFechaLimite() == null) {
+                ps.setNull(4, Types.VARCHAR);
+            } else {
+                ps.setString(4, t.getFechaLimite().toString());
+            }
+
+            ps.setString(5, t.getTipoAsignacionFecha().name());
 
             if (t.getFechaProgramada() == null) {
-                ps.setNull(5, Types.VARCHAR);
+                ps.setNull(6, Types.VARCHAR);
             } else {
-                ps.setString(5, t.getFechaProgramada().toString());
+                ps.setString(6, t.getFechaProgramada().toString());
             }
 
-            ps.setString(6, t.getPrioridad().name());
-            ps.setInt(7, t.getCategoria().getId());
+            ps.setString(7, t.getPrioridad().name());
+            ps.setInt(8, t.getCategoria().getId());
 
             if (t.getUsuario() == null) {
-                ps.setNull(8, Types.VARCHAR);
+                ps.setNull(9, Types.VARCHAR);
             } else {
-                ps.setString(8, t.getUsuario().getId());
+                ps.setString(9, t.getUsuario().getId());
             }
 
-            ps.setInt(9, t.getId());
+            ps.setInt(10, t.getId());
 
             if (ps.executeUpdate() == 0) {
                 throw new TareaNoEncontradaException("No existe una tarea con ID " + t.getId());
@@ -217,7 +229,7 @@ public class TareaDAO {
             throw new RuntimeException("Error al actualizar la tarea.", e);
         }
     }
-    public List<Tarea> buscarPorUsuario(int idUsuario) {
+    public List<Tarea> buscarPorUsuario(String idUsuario) {
         List<Tarea> tareas = new ArrayList<>();
 
         String sql = consultaConJoin() + " WHERE t.usuario_id = ?";
@@ -225,7 +237,7 @@ public class TareaDAO {
         try (Connection conn = ConexionSQLite.conectar();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, idUsuario);
+            ps.setString(1, idUsuario);
 
             ResultSet rs = ps.executeQuery();
 
@@ -247,6 +259,7 @@ public class TareaDAO {
             t.titulo,
             t.descripcion,
             t.fechaCreacion,
+            t.fechaInicio,
             t.fechaLimite,
             t.tipoAsignacionFecha,
             t.fechaProgramada,
@@ -321,7 +334,8 @@ public class TareaDAO {
         String columnaOrden = switch (criterioOrden) {
             case "id" -> "t.id";
             case "titulo" -> "t.titulo COLLATE NOCASE";
-            case "fecha" -> "t.fechaLimite";
+            case "fechaInicio" -> "t.fechaInicio";
+            case "fechaLimite" -> "t.fechaLimite";
             case "prioridad" -> """
                 CASE t.prioridad
                     WHEN 'ALTA' THEN 1
