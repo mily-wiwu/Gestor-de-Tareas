@@ -1,0 +1,180 @@
+.contenedor-habito {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.formulario-habito {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.formulario-habito h1 {
+    color: #702a35;
+    margin-bottom: 10px;
+}
+
+.formulario-habito p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.campo-habito {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.campo-habito label {
+    color: #702a35;
+    font-weight: bold;
+}
+
+.campo-habito input {
+    padding: 12px;
+    border: 1px solid #d9b8bd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.acciones-habito {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.boton-cancelar,
+.boton-guardar {
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.boton-cancelar {
+    background: #eee;
+    color: #555;
+}
+
+.boton-guardar {
+    background: #c55160;
+    color: white;
+}
+
+.boton-guardar:hover {
+    background: #a83e4d;
+}
+
+
+.contenedor-habitos {
+    padding: 30px;
+}
+
+.encabezado-habitos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-habitos p {
+    color: #777;
+}
+
+.boton-agregar-habito {
+    background: #c55160;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.lista-habitos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-habito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.informacion-habito h3 {
+    color: #702a35;
+    margin-bottom: 6px;
+}
+
+.fecha-habito {
+    color: #888;
+    font-size: 13px;
+}
+
+.acciones-habito {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.estado-habito {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.estado-habito.activo {
+    background: #e3f2e5;
+    color: #397447;
+}
+
+.estado-habito.inactivo {
+    background: #eee;
+    color: #777;
+}
+
+.boton-desactivar {
+    background: none;
+    border: 1px solid #c55160;
+    color: #a83e4d;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.boton-desactivar:hover {
+    background: #c55160;
+    color: white;
+}
+
+.sin-habitos {
+    text-align: center;
+    padding: 50px 20px;
+    color: #777;
+}
+
+.sin-habitos a {
+    color: #a83e4d;
+}
+
+.volver-inicio {
+    display: inline-block;
+    margin-top: 25px;
+    color: #702a35;
+    text-decoration: none;
+}

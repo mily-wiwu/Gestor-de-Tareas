@@ -118,6 +118,51 @@
                 </article>
             </div>
         </section>
+        <br>
+        <section class="seccion-habitos">
+            <div class="encabezado-habitos">
+                <h2>Seguimiento de hábitos</h2>
+            </div>
+
+            <div class="tabla-habitos">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Hábito</th>
+                        <th th:each="dia : ${diasSemana}">
+                            <span th:text="${#temporals.format(dia, 'EEE')}">Lun</span>
+                            <span th:text="${#temporals.format(dia, 'dd/MM')}">07/12</span>
+                        </th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="habito : ${habitos}">
+                        <td class="nombre-habito">
+                            <span th:text="${habito.nombre}">Leer</span>
+                        </td>
+
+                        <td th:each="dia : ${diasSemana}" class="casilla-habito">
+                            <form th:action="@{/gestor-de-tareas/habitos/marcar}" method="post">
+
+                                <input type="hidden" name="habitoId" th:value="${habito.id}">
+                                <input type="hidden" name="fecha" th:value="${dia}">
+                                <input type="hidden" name="completado" th:value="${habitosPorDia.get(habito.id).get(dia)}">
+                                <input type="checkbox" th:checked="${habitosPorDia.get(habito.id).get(dia)}" onchange="this.form.querySelector('[name=completado]').value = this.checked; this.form.submit();">
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(habitos)}">
+                        <td colspan="8" class="sin-habitos">
+                            Todavía no tienes hábitos registrados.
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
 </div>

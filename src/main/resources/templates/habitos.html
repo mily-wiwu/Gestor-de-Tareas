@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/modal.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <title>Mis hábitos</title>
+</head>
+<body>
+
+<h1>Mis hábitos</h1>
+
+<div class="layout">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="contenido-principal">
+
+        <p th:if="${#lists.isEmpty(habitos)}">
+            No hay hábitos registrados.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(habitos)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="habito : ${habitos}">
+                <td th:text="${habito.id}"></td>
+                <td th:text="${habito.nombre}"></td>
+                <td th:text="${habito.activo ? 'Activo' : 'Inactivo'}"></td>
+
+                <td>
+                    <form th:action="@{/gestor-de-tareas/habitos/eliminar}"
+                          method="post"
+                          class="formulario-confirmacion"
+                          data-titulo="¿Eliminar este habito?"
+                          data-mensaje="Esta acción eliminará permanentemente el hábito. ¿Estás seguro de que deseas continuar?"
+                          data-boton="Eliminar">
+
+                        <input type="hidden" name="id" th:value="${habito.id}">
+
+                        <button type="submit" class="boton boton-pequeno">
+                            Eliminar
+                        </button>
+                    </form>
+
+                    <form th:if="${habito.activo}"
+                          th:action="@{/gestor-de-tareas/habitos/desactivar/{id}(id=${habito.id})}"
+                          method="post"
+                          class="formulario-confirmacion"
+                          data-titulo="¿Desactivar este hábito?"
+                          data-mensaje="El hábito dejará de aparecer en tu seguimiento semanal, pero sus registros se conservarán."
+                          data-boton="Desactivar">
+
+                        <button type="submit" class="boton boton-pequeno">
+                            Desactivar
+                        </button>
+                    </form>
+
+                    <form th:unless="${habito.activo}" th:action="@{/gestor-de-tareas/habitos/activar/{id}(id=${habito.id})}" method="post">
+                        <button type="submit" class="boton boton-pequeno">
+                            Reactivar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a class="boton" th:href="@{/gestor-de-tareas/habitos/nuevo}">
+            Crear hábito
+        </a>
+
+        <a class="boton" th:href="@{/gestor-de-tareas}">
+            Volver al inicio
+        </a>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/sidebar.js}"></script>
+
+<div th:replace="~{fragments/modal-confirmacion :: modalConfirmacion}"></div>
+
+<script th:src="@{/js/modal.js}"></script>
+
+</body>
+</html>

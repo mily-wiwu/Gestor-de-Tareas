@@ -7,15 +7,10 @@
     <list default="true" id="d55a83ce-b721-4788-9a22-e6bc6b067b4f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/controlador/InicioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/controlador/InicioController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/controlador/TareaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/controlador/TareaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/modelo/Tarea.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/modelo/Tarea.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/persistencia/InitDB.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/persistencia/InitDB.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/persistencia/dao/TareaDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/persistencia/dao/TareaDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/servicio/TareaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/Gestor_de_tareas/servicio/TareaService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/fecha-tarea.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/fecha-tarea.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/editar-tarea.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/editar-tarea.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/nueva-tarea.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/nueva-tarea.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/tareas.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/tareas.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/fragments/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/fragments/sidebar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/gestor-de-tareas.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/gestor-de-tareas.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,16 +21,19 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="CSS File" />
         <option value="JavaScript File" />
-        <option value="Class" />
         <option value="Exception" />
+        <option value="Class" />
+        <option value="CSS File" />
         <option value="HTML File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -126,7 +124,7 @@
       <workItem from="1796254710080" duration="652000" />
       <workItem from="1796272072137" duration="15129000" />
       <workItem from="1796425283009" duration="847000" />
-      <workItem from="1796500089963" duration="5648000" />
+      <workItem from="1796500089963" duration="19181000" />
     </task>
     <servers />
   </component>

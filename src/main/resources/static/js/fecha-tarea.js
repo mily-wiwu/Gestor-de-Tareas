@@ -13,7 +13,6 @@ function actualizarCamposFecha() {
     campoFechaLimite.style.display = "none";
     campoFechaProgramada.style.display = "none";
 
-    // Desactivar obligatoriedad
     fechaInicio.required = false;
     fechaLimite.required = false;
     fechaProgramada.required = false;

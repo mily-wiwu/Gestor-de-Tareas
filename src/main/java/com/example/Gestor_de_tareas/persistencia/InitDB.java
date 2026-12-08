@@ -55,6 +55,28 @@ public class InitDB {
             );
         """);
 
+        st.execute("""
+            create table if not exists habito(
+             id integer primary key autoincrement,
+             nombre text not null,
+             fechaCreacion text,
+             activo integer not null default 1,
+             usuario_id text,
+             foreign key (usuario_id) references usuario(id)
+            );
+        """);
+
+        st.execute("""
+            create table if not exists registro_Habito(
+              id integer primary key autoincrement,
+              habito_id integer not null,
+              fecha text not null,
+              completado integer not null default 0,
+              foreign key (habito_id) references habito(id),
+              unique (habito_id, fecha)
+            );
+        """);
+
         agregarColumnaSiNoExiste(
                 conn, "tipoAsignacionFecha", "TEXT NOT NULL DEFAULT 'FECHA_LIMITE'"
         );

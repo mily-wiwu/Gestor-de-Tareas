@@ -2,6 +2,8 @@ package com.example.Gestor_de_tareas.controlador;
 
 import com.example.Gestor_de_tareas.modelo.EstadisticasTareas;
 import com.example.Gestor_de_tareas.servicio.EventoService;
+import com.example.Gestor_de_tareas.servicio.HabitoService;
+import com.example.Gestor_de_tareas.servicio.RegistroHabitoService;
 import com.example.Gestor_de_tareas.servicio.TareaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,9 +16,13 @@ import java.time.*;
 public class InicioController {
     private final TareaService tareaService;
     private final EventoService eventoService;
-    public InicioController(TareaService tareaService, EventoService eventoService) {
+    private final HabitoService habitoService;
+    private final RegistroHabitoService registroHabitoService;
+    public InicioController(TareaService tareaService, EventoService eventoService, HabitoService habitoService, RegistroHabitoService registroHabitoService) {
         this.tareaService =tareaService;
         this.eventoService = eventoService;
+        this.habitoService = habitoService;
+        this.registroHabitoService = registroHabitoService;
     }
 
     @GetMapping("/gestor-de-tareas")
@@ -25,6 +31,7 @@ public class InicioController {
         LocalDate hoy = LocalDate.now();
         List<Tarea> tareas = tareaService.listarTareasCalendario();
         List<Evento> eventos = eventoService.listarEventos();
+        List<Habito> habitos = habitoService.listarHabitos().stream().filter(Habito::isActivo).toList();
         List<YearMonth> mesesCalendario = new ArrayList<>();
         YearMonth mesActual = YearMonth.from(hoy);
         mesesCalendario.add(mesActual);
@@ -34,6 +41,7 @@ public class InicioController {
         Map<LocalDate, List<Tarea>> tareasPorDia = new LinkedHashMap<>();
         Map<LocalDate, List<Evento>> eventosPorFecha = new HashMap<>();
         Map<LocalDate, List<Evento>> eventosPorDia = new LinkedHashMap<>();
+        Map<Integer, Map<LocalDate, Boolean>> habitosPorDia = new HashMap<>();
         eventos = eventoService.ordenarEventosPorHora(eventos);
 
 
@@ -138,6 +146,23 @@ public class InicioController {
             }
         }
 
+        for (Habito habito : habitos) {
+            Map<LocalDate, Boolean> registrosPorFecha = new HashMap<>();
+
+            for (LocalDate dia : diasSemana) {
+                registrosPorFecha.put(dia, false);
+            }
+
+            List<RegistroHabito> registros =
+                    registroHabitoService.listarPorSemana(habito.getId(), hoy);
+
+            for (RegistroHabito registro : registros) {
+                registrosPorFecha.put(registro.getFecha(), registro.isCompletado());
+            }
+
+            habitosPorDia.put(habito.getId(), registrosPorFecha);
+        }
+
         model.addAttribute("mesesCalendario", mesesCalendario);
         model.addAttribute("tareasPorFecha", tareasPorFecha);
         model.addAttribute("estadisticas", estadisticas);
@@ -145,6 +170,8 @@ public class InicioController {
         model.addAttribute("tareasPorDia", tareasPorDia);
         model.addAttribute("eventosPorFecha", eventosPorFecha);
         model.addAttribute("eventosPorDia", eventosPorDia);
+        model.addAttribute("habitos", habitos);
+        model.addAttribute("habitosPorDia", habitosPorDia);
 
         return "gestor-de-tareas";
     }
